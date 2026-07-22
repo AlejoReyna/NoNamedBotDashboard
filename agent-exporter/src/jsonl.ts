@@ -67,9 +67,10 @@ export async function readJsonlFile<T>(
   filePath: string,
   schema: z.ZodType<T>,
   limit: number,
+  maxBytes: number = DEFAULT_MAX_TAIL_BYTES,
 ): Promise<JsonlParseResult<T> & { fileMissing?: boolean }> {
   try {
-    const lines = await readLastLines(filePath, limit);
+    const lines = await readLastLines(filePath, limit, maxBytes);
     return parseJsonlLines(lines, schema);
   } catch (error) {
     if (isNotFound(error)) {

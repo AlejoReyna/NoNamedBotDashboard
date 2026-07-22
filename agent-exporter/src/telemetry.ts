@@ -33,6 +33,13 @@ import { buildWalletTelemetry } from "./wallet.js";
 const DEFAULT_LIMIT = 100;
 const MAX_LIMIT = 500;
 
+// Once trading has stopped the decision log is a small, frozen historical
+// record (not an ever-growing live tail), so serve it in full instead of
+// truncating to the last DEFAULT_LIMIT/MAX_LIMIT entries — otherwise charts
+// only ever see the tail end of a finished competition.
+const HISTORICAL_DECISIONS_LIMIT = 10_000;
+const HISTORICAL_MAX_TAIL_BYTES = 16 * 1024 * 1024;
+
 export function parseLimit(raw: unknown): number {
   const value = Array.isArray(raw) ? raw[0] : raw;
   const parsed = Number.parseInt(String(value ?? DEFAULT_LIMIT), 10);
@@ -44,8 +51,8 @@ export function parseLimit(raw: unknown): number {
   return Math.min(Math.max(parsed, 1), MAX_LIMIT);
 }
 
-export async function getDecisions(sourcePath: string, limit = DEFAULT_LIMIT) {
-  return readJsonlFile<Decision>(sourceFile(sourcePath, FILES.decisionLog), decisionSchema, limit);
+export async function getDecisions(sourcePath: string, limit = DEFAULT_LIMIT, maxBytes?: number) {
+  return readJsonlFile<Decision>(sourceFile(sourcePath, FILES.decisionLog), decisionSchema, limit, maxBytes);
 }
 
 export async function getExecutions(sourcePath: string, limit = DEFAULT_LIMIT) {
@@ -188,10 +195,14 @@ export async function getStatus(sourcePath: string, limit = DEFAULT_LIMIT) {
   requestTwakRefresh("status");
   const twak = getTwakTelemetrySnapshot();
 
-  const [health, decisions, executions, x402Calls, x402SpendLedger, x402Wallet, sellHistory, hourlyPnl, marketData, positions, guardrails, files, projectEnded] =
+  const projectEnded = await getProjectEnded(sourcePath);
+  const decisionsLimit = projectEnded.data.projectEnded ? HISTORICAL_DECISIONS_LIMIT : limit;
+  const decisionsMaxBytes = projectEnded.data.projectEnded ? HISTORICAL_MAX_TAIL_BYTES : undefined;
+
+  const [health, decisions, executions, x402Calls, x402SpendLedger, x402Wallet, sellHistory, hourlyPnl, marketData, positions, guardrails, files] =
     await Promise.all([
       getHealth(sourcePath),
-      getDecisions(sourcePath, limit),
+      getDecisions(sourcePath, decisionsLimit, decisionsMaxBytes),
       getExecutions(sourcePath, limit),
       getX402Calls(sourcePath, limit),
       getX402SpendLedger(sourcePath),
@@ -202,7 +213,6 @@ export async function getStatus(sourcePath: string, limit = DEFAULT_LIMIT) {
       getPositions(sourcePath),
       getGuardrails(sourcePath),
       fileStatuses(sourcePath),
-      getProjectEnded(sourcePath),
     ]);
 
   return redact({
