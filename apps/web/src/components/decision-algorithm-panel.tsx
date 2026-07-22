@@ -458,10 +458,10 @@ function TerminalLiveSnapshot({ decision }: { decision: ExampleDecision }) {
     <div className="border border-[#1e1e26] bg-[#0c0c0f] p-4 font-mono text-[12px] leading-relaxed">
       {/* history + scan header */}
       <div className="text-[#7f7f94]">
-        <span className="text-[#b07de3]">❯</span> history
+        <span className="text-[#F0B90B]">❯</span> history
       </div>
       <div className="text-[#7f7f94]">
-        <span className="text-[#b07de3]">❯</span> scan{symbol}--cycle {cycle}
+        <span className="text-[#F0B90B]">❯</span> scan{symbol}--cycle {cycle}
       </div>
       <div className="mt-1 text-white">
         {symbol}/USDT
@@ -478,7 +478,7 @@ function TerminalLiveSnapshot({ decision }: { decision: ExampleDecision }) {
 
       {/* factor audit */}
       <div className="mt-3 text-[#7f7f94]">
-        <span className="text-[#b07de3]">❯</span> factor_audit.exe --live
+        <span className="text-[#F0B90B]">❯</span> factor_audit.exe --live
       </div>
 
       <div className="mt-2 space-y-2">
@@ -511,13 +511,13 @@ function TerminalLiveSnapshot({ decision }: { decision: ExampleDecision }) {
 
       {/* done */}
       <div className="mt-3 text-[#7f7f94]">
-        <span className="text-[#b07de3]">❯</span> done.
+        <span className="text-[#F0B90B]">❯</span> done.
       </div>
 
       {/* reason footer */}
       {decision.reason ? (
         <div className="mt-3 border-t border-[#1e1e26] pt-2 text-[10px] text-[#7f7f94]">
-          <span className="text-[#b07de3]/60">{"// "}</span>
+          <span className="text-[#F0B90B]/60">{"// "}</span>
           {decision.reason.trim()}
         </div>
       ) : null}
@@ -529,7 +529,7 @@ function LiveSnapshot({ decision }: { decision: StatusPayload["latestDecision"] 
   if (!decision) {
     return (
       <div className="border border-[#1e1e26] bg-[#0c0c0f] p-4 font-mono text-[12px] text-[#7f7f94]">
-        <span className="text-[#b07de3]">❯</span> awaiting telemetry...
+        <span className="text-[#F0B90B]">❯</span> awaiting telemetry...
         <span className="typewriter-cursor" aria-hidden="true" />
       </div>
     );

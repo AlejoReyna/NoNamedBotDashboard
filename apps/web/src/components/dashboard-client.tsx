@@ -622,7 +622,7 @@ function ProjectEndedBanner({
     >
       <span
         className={cx(
-          "shrink-0 rounded-sm bg-[#b07de3] px-1.5 font-sans font-bold uppercase tracking-[0.12em] text-black",
+          "shrink-0 rounded-sm bg-[#F0B90B] px-1.5 font-sans font-bold uppercase tracking-[0.12em] text-black",
           compact ? "text-[8px]" : "text-[9px]",
         )}
       >
@@ -1688,13 +1688,13 @@ function DesktopNavRail({
           const active = item.kind === "section" && item.section === activeSection;
           const rowClassName = cx(
             "relative flex h-10 w-10 items-center justify-center rounded-sm transition-colors",
-            active ? "text-[#b07de3]" : "text-[#7A7A7A] hover:text-white",
+            active ? "text-[#F0B90B]" : "text-[#7A7A7A] hover:text-white",
           );
           const rowContent = (
             <>
               {active ? (
                 <span
-                  className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-[#b07de3]"
+                  className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-[#F0B90B]"
                   aria-hidden="true"
                 />
               ) : null}
@@ -1737,12 +1737,12 @@ function DesktopNavRail({
   );
 }
 
-function StatusBadge({ status, tone }: { status: string; tone: "green" | "yellow" | "red" | "purple" }) {
+function StatusBadge({ status, tone }: { status: string; tone: "green" | "yellow" | "red" | "gold" }) {
   const classes = {
     green: "border-[#33c28e]/20 bg-[#33c28e]/10 text-[#33c28e]",
     yellow: "border-[#cccdde]/20 bg-[#cccdde]/10 text-[#cccdde]",
     red: "border-[#e05b73]/20 bg-[#e05b73]/10 text-[#e05b73]",
-    purple: "border-[#b07de3]/20 bg-[#b07de3]/10 text-[#b07de3]",
+    gold: "border-[#F0B90B]/20 bg-[#F0B90B]/10 text-[#F0B90B]",
   }[tone];
 
   return (
@@ -2010,7 +2010,7 @@ function WalletPanel({
               </ViewportReveal>
               {projectEndedActive ? (
                 <ViewportReveal variant="down" delay={190} duration="fast">
-                  <div className="mt-1 text-[10px] uppercase tracking-[0.1em] text-[#b07de3]">Project ended</div>
+                  <div className="mt-1 text-[10px] uppercase tracking-[0.1em] text-[#F0B90B]">Project ended</div>
                 </ViewportReveal>
               ) : paperMode ? (
                 <ViewportReveal variant="down" delay={190} duration="fast">
@@ -3637,7 +3637,7 @@ function PositionRiskCorridor({ row }: { row: PositionRow }) {
             <div className="font-sans text-[10px] uppercase text-[#cccdde]">Stop</div>
             <div className="relative h-1.5 min-w-0 flex-1 rounded-full bg-[#161616]">
               <div
-                className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#b07de3] to-[#8c76e0]"
+                className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#F0B90B] to-[#D4A009]"
                 style={{ width: `${place(entry as number)}%` }}
                 aria-hidden="true"
               />
@@ -3966,7 +3966,7 @@ function PositionProgressBar({ row }: { row: PositionRow }) {
                 filled
                   ? i % 2 === 0
                     ? "bg-[#FFD666]"
-                    : "bg-[#8c76e0]"
+                    : "bg-[#D4A009]"
                   : "bg-[#3A3F4B]"
               )}
             />
@@ -5156,7 +5156,7 @@ function TerminalFactorList({ factors }: { factors: ScanFactor[] }) {
     <div className="font-mono">
       {/* Header bar */}
       <div className="mb-3 flex items-center gap-3 border-b border-[#1e1e26] pb-2 text-[10px] uppercase tracking-[0.15em] text-[#7f7f94]">
-        <span className="text-[#b07de3]">❯</span>
+        <span className="text-[#F0B90B]">❯</span>
         <span>factor_audit.exe</span>
         <span className="ml-auto text-[#282830]">--live</span>
       </div>
@@ -5207,7 +5207,7 @@ function TerminalFactorList({ factors }: { factors: ScanFactor[] }) {
 
       {/* Footer */}
       <div className="mt-3 flex items-center gap-2 text-[10px] text-[#282830]">
-        <span className="text-[#b07de3]">❯</span>
+        <span className="text-[#F0B90B]">❯</span>
         <span>done.</span>
       </div>
     </div>
@@ -5257,7 +5257,7 @@ function NewSimpleLiveScan({
           onClick={onViewPast}
           className="group flex items-center gap-2 border border-[#1e1e26] bg-[#0c0c0f] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#cccdde] transition-all hover:border-[#282830] hover:text-white"
         >
-          <span className="text-[#b07de3]">❯</span> history
+          <span className="text-[#F0B90B]">❯</span> history
           <ArrowRight size={12} className="text-[#7f7f94] group-hover:text-white" />
         </button>
       </div>
@@ -5266,22 +5266,22 @@ function NewSimpleLiveScan({
       <div className="flex shrink-0 flex-col items-center py-5 text-center">
         {/* Boot lines */}
         <div className="mb-4 w-full max-w-sm space-y-0.5 text-left text-[10px] text-[#282830]">
-          <div><span className="text-[#b07de3]/40">{"// "}</span>cascade-ai · signal-engine · v3.x</div>
-          <div><span className="text-[#b07de3]/40">{"// "}</span>target_pool=149 · mode=breakout · threshold=45</div>
-          <div><span className="text-[#b07de3]/40">{"// "}</span>loading factor weights... <span className="text-[#33c28e]/50">OK</span></div>
+          <div><span className="text-[#F0B90B]/40">{"// "}</span>cascade-ai · signal-engine · v3.x</div>
+          <div><span className="text-[#F0B90B]/40">{"// "}</span>target_pool=149 · mode=breakout · threshold=45</div>
+          <div><span className="text-[#F0B90B]/40">{"// "}</span>loading factor weights... <span className="text-[#33c28e]/50">OK</span></div>
         </div>
 
-        {/* Token icon with purple glow */}
+        {/* Token icon with gold glow */}
         <div className="relative">
-          <div className="absolute inset-0 -m-6 rounded-full bg-[#b07de3]/10 blur-2xl" />
-          <div className="relative rounded-full border border-[#b07de3]/20 bg-[#111114] p-2 shadow-[0_0_32px_rgba(176,125,227,0.15)]">
+          <div className="absolute inset-0 -m-6 rounded-full bg-[#F0B90B]/10 blur-2xl" />
+          <div className="relative rounded-full border border-[#F0B90B]/20 bg-[#111114] p-2 shadow-[0_0_32px_rgba(240,185,11,0.15)]">
             <TokenIcon symbol={symbol} size={64} />
           </div>
         </div>
 
         {/* Symbol name */}
         <div className="mt-4">
-          <div className="text-[10px] uppercase tracking-[0.2em] text-[#b07de3]/60">{"// "} target_asset</div>
+          <div className="text-[10px] uppercase tracking-[0.2em] text-[#F0B90B]/60">{"// "} target_asset</div>
           <div className="mt-1 text-[28px] font-bold leading-none tracking-tight text-white">
             {symbol}<span className="text-[#7f7f94]">/USDT</span>
           </div>
@@ -5534,7 +5534,7 @@ function SysLogsPanel({
             </ViewportReveal>
             <ViewportReveal variant="scale" delay={180} duration="fast" className="mt-3">
               {projectEnded?.projectEnded ? (
-                <StatusBadge status="ENDED" tone="purple" />
+                <StatusBadge status="ENDED" tone="gold" />
               ) : (
                 <StatusBadge status={agentRunning ? "RUNNING" : "OFFLINE"} tone={agentRunning ? "green" : "red"} />
               )}
@@ -6233,7 +6233,7 @@ function HomeWalletSummary({
         {projectEndedActive ? (
           <span
             className={cx(
-              "border border-[#b07de3]/40 bg-[#b07de3]/10 font-sans uppercase tracking-[0.12em] text-[#b07de3]",
+              "border border-[#F0B90B]/40 bg-[#F0B90B]/10 font-sans uppercase tracking-[0.12em] text-[#F0B90B]",
               compact ? "px-1.5 py-0.5 text-[9px]" : "px-2 py-0.5 text-[10px]",
             )}
           >
@@ -6462,7 +6462,7 @@ function DesktopHeroMetrics({ view }: { view: DashboardViewModel }) {
         >
           {/* terminal-style label */}
           <div className="flex items-center gap-1">
-            <span className="select-none font-mono text-[9px] font-bold text-[#b07de3]/40 group-first:text-[#b07de3]/60">{"//"}</span>
+            <span className="select-none font-mono text-[9px] font-bold text-[#F0B90B]/40 group-first:text-[#F0B90B]/60">{"//"}</span>
             <span className="font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-[#7f7f94]">
               {metric.label.replace(/ /g, "_")}
             </span>
@@ -6495,7 +6495,7 @@ function DesktopHeroMetrics({ view }: { view: DashboardViewModel }) {
           className="group min-w-0 px-5"
         >
           <div className="flex items-center gap-1">
-            <span className="select-none font-mono text-[9px] font-bold text-[#b07de3]/40">{"//"}</span>
+            <span className="select-none font-mono text-[9px] font-bold text-[#F0B90B]/40">{"//"}</span>
             <span className="font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-[#7f7f94]">
               Total_PnL_History
             </span>
@@ -6968,11 +6968,11 @@ function MobileNavItemButton({
       aria-label={item.label}
       className={cx(
         "relative flex h-full min-w-[64px] shrink-0 flex-col items-center justify-center gap-0.5 px-0.5 py-1 transition-colors",
-        active ? "text-[#b07de3]" : "text-[#7A7A7A] active:text-white",
+        active ? "text-[#F0B90B]" : "text-[#7A7A7A] active:text-white",
       )}
     >
       {active ? (
-        <span className="absolute top-0 h-0.5 w-4 rounded-full bg-[#b07de3]" aria-hidden="true" />
+        <span className="absolute top-0 h-0.5 w-4 rounded-full bg-[#F0B90B]" aria-hidden="true" />
       ) : null}
       <Icon size={18} strokeWidth={active ? 2.25 : 1.75} aria-hidden="true" />
     </button>
