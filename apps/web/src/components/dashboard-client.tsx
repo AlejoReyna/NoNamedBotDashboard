@@ -727,10 +727,12 @@ function filterPortfolioValueOutliers(decisions: StatusPayload["decisions"]) {
 function decisionsForPortfolioWindow(data: StatusPayload | null, range: TimeRange) {
   const ranged = decisionsForRange(data, range);
 
-  // Live TWAK total is authoritative — paper-mode portfolio snapshots skew window metrics.
-  const modeFiltered = hasLiveWalletTotal(data)
-    ? ranged.filter((decision) => decision.mode?.toLowerCase() === "live")
-    : ranged;
+  // Live TWAK total is authoritative — paper-mode portfolio snapshots skew window
+  // metrics — but only when there's a live-mode series to prefer. If the bot has
+  // only ever run in paper mode, filtering to "live" would zero out the window
+  // and collapse the chart to a flat line, so fall back to the full range.
+  const liveOnly = hasLiveWalletTotal(data) ? ranged.filter((decision) => decision.mode?.toLowerCase() === "live") : ranged;
+  const modeFiltered = liveOnly.length > 0 ? liveOnly : ranged;
 
   return filterPortfolioValueOutliers(modeFiltered);
 }
