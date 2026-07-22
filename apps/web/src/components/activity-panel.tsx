@@ -140,13 +140,13 @@ function SimpleLiveScan({
           onClick={onViewPast}
           className="flex items-center gap-2 border border-[#1e1e26] bg-[#0c0c0f] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#cccdde] transition-colors hover:border-[#282830] hover:text-white"
         >
-          <span className="text-[#b07de3]">›</span> HISTORY <span className="text-[#7f7f94]">→</span>
+          <span className="text-[#F0B90B]">›</span> HISTORY <span className="text-[#7f7f94]">→</span>
         </button>
       </div>
 
       {/* scan header */}
       <div className="text-[12px] text-[#7f7f94]">
-        <span className="text-[#b07de3]">›</span> SCAN <span className="text-white font-bold">{symbol}</span> --CYCLE {cycleStr}
+        <span className="text-[#F0B90B]">›</span> SCAN <span className="text-white font-bold">{symbol}</span> --CYCLE {cycleStr}
       </div>
 
       {/* token title */}
@@ -167,7 +167,7 @@ function SimpleLiveScan({
 
       {/* factor_audit header */}
       <div className="mt-4 flex items-center justify-between text-[11px] text-[#7f7f94]">
-        <span><span className="text-[#b07de3]">›</span> FACTOR_AUDIT.EXE</span>
+        <span><span className="text-[#F0B90B]">›</span> FACTOR_AUDIT.EXE</span>
         <span className="tracking-[0.16em]">--LIVE</span>
       </div>
 
@@ -203,7 +203,7 @@ function SimpleLiveScan({
 
       {/* done */}
       <div className="mt-5 text-[12px] text-[#7f7f94]">
-        <span className="text-[#b07de3]">›</span> done.
+        <span className="text-[#F0B90B]">›</span> done.
       </div>
     </div>
   );
