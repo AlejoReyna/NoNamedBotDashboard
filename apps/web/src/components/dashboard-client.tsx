@@ -173,8 +173,25 @@ function timeRangeDurationMs(range: TimeRange) {
   }
 }
 
+function isProjectEnded(data: StatusPayload | null) {
+  return Boolean(data?.projectEnded?.projectEnded);
+}
+
+// Once trading has stopped, "now" for windowing purposes is frozen at the
+// moment the competition ended — otherwise every range cutoff keeps sliding
+// into the future and eventually filters the entire historical run out.
+function referenceTimestamp(data: StatusPayload | null) {
+  if (isProjectEnded(data)) {
+    const ended = Date.parse(data!.projectEnded!.endedAt);
+    if (!Number.isNaN(ended)) {
+      return ended;
+    }
+  }
+  return Date.now();
+}
+
 function decisionsForRange(data: StatusPayload | null, range: TimeRange) {
-  const cutoff = Date.now() - timeRangeDurationMs(range);
+  const cutoff = referenceTimestamp(data) - timeRangeDurationMs(range);
   return (
     data?.decisions.filter((decision) => {
       const timestamp = new Date(decision.timestamp).getTime();
@@ -671,6 +688,12 @@ function latestPortfolioValue(data: StatusPayload | null) {
 }
 
 function hasLiveWalletTotal(data: StatusPayload | null): data is StatusPayload & { wallet: { portfolioTotalUsd: number } } {
+  // Once the project has ended the wallet has been swept by the operator, so its
+  // live TWAK total (near zero) is no longer a meaningful "current" portfolio
+  // value — fall back to the historical decision series instead.
+  if (isProjectEnded(data)) {
+    return false;
+  }
   return typeof data?.wallet.portfolioTotalUsd === "number" && Number.isFinite(data.wallet.portfolioTotalUsd);
 }
 
@@ -699,7 +722,7 @@ function logWindowPnlDebug(
     percent: number | null;
   },
 ) {
-  const cutoff = new Date(Date.now() - timeRangeDurationMs(range)).toISOString();
+  const cutoff = new Date(referenceTimestamp(data) - timeRangeDurationMs(range)).toISOString();
   const decisionRow = (decision: StatusPayload["decisions"][number], used: boolean) => ({
     used,
     cycle: decision.cycle_number ?? null,
@@ -7067,6 +7090,18 @@ export function DashboardClient() {
   const [error, setError] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<DashboardSection>("overview");
   const [timeRange, setTimeRange] = useState<TimeRange>("1D");
+  const appliedEndedDefaultRange = useRef(false);
+
+  useEffect(() => {
+    // The first time we learn the competition has ended, widen the default
+    // range to "1M" so the chart shows the full run instead of an empty
+    // window anchored a day before the project stopped. Only applies once,
+    // so a manual range change afterward still sticks.
+    if (isProjectEnded(data) && !appliedEndedDefaultRange.current) {
+      appliedEndedDefaultRange.current = true;
+      setTimeRange("1M");
+    }
+  }, [data]);
 
   useEffect(() => {
     let active = true;
