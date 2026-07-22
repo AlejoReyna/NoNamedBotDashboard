@@ -697,15 +697,42 @@ function hasLiveWalletTotal(data: StatusPayload | null): data is StatusPayload &
   return typeof data?.wallet.portfolioTotalUsd === "number" && Number.isFinite(data.wallet.portfolioTotalUsd);
 }
 
+const PORTFOLIO_OUTLIER_MULTIPLE = 20;
+
+// A single bad price read can momentarily blow up a decision's recorded
+// portfolio_value_usdc by orders of magnitude before self-correcting the next
+// cycle. Drop values that far outside the window's own median so one glitchy
+// sample doesn't dominate the chart's scale or the PnL start/end points.
+function filterPortfolioValueOutliers(decisions: StatusPayload["decisions"]) {
+  const values = numericPortfolioValues(decisions);
+  if (values.length < 3) {
+    return decisions;
+  }
+
+  const sorted = [...values].sort((a, b) => a - b);
+  const median = sorted[Math.floor(sorted.length / 2)];
+  if (!(median > 0)) {
+    return decisions;
+  }
+
+  return decisions.filter((decision) => {
+    const value = decision.portfolio_value_usdc;
+    if (typeof value !== "number" || !Number.isFinite(value)) {
+      return true;
+    }
+    return value <= median * PORTFOLIO_OUTLIER_MULTIPLE && value >= median / PORTFOLIO_OUTLIER_MULTIPLE;
+  });
+}
+
 function decisionsForPortfolioWindow(data: StatusPayload | null, range: TimeRange) {
   const ranged = decisionsForRange(data, range);
 
-  if (!hasLiveWalletTotal(data)) {
-    return ranged;
-  }
-
   // Live TWAK total is authoritative — paper-mode portfolio snapshots skew window metrics.
-  return ranged.filter((decision) => decision.mode?.toLowerCase() === "live");
+  const modeFiltered = hasLiveWalletTotal(data)
+    ? ranged.filter((decision) => decision.mode?.toLowerCase() === "live")
+    : ranged;
+
+  return filterPortfolioValueOutliers(modeFiltered);
 }
 
 function logWindowPnlDebug(
